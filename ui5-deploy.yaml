@@ -1,0 +1,29 @@
+# yaml-language-server: $schema=https://sap.github.io/ui5-tooling/schema/ui5.yaml.json
+
+specVersion: "3.1"
+metadata:
+  name: zp2pasnexcel.p2p
+type: application
+
+builder:
+  customTasks:
+    - name: ui5-tooling-modules-task
+      afterTask: replaceVersion
+    - name: deploy-to-abap
+      afterTask: generateCachebusterInfo
+      configuration:
+        target:
+          destination: s4_abap_100
+          url: http://ds4.ergon.com:443
+          client: '100'
+        app:
+          name: ZP2P_ASN_EXCEL
+          description: ZP2P_ASN_EXCEL
+          package: ZT3_P2P
+          transport: DS4K906169
+        exclude:
+          - /test/
+  resources:
+    excludes:
+      - /test/**
+      - /localService/**

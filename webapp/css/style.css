@@ -1,0 +1,209 @@
+/* UPDATED CSS - Light green background with slightly bold text for completed rows */
+
+/* Main styling for completed records - light green and slightly bold */
+.sapUiTableRowDisabled {
+    /* Remove transparency completely */
+    opacity: 1 !important;
+    
+    /* Light green background for completed records */
+    background: linear-gradient(135deg, #e8f5e8 0%, #d4f4d4 100%) !important;
+    
+    /* Green border */
+    border-left: 4px solid #28a745 !important;
+    
+    /* Slightly bold font weight */
+    font-weight: 500 !important; /* Medium weight - between normal (400) and bold (700) */
+    
+    /* Add subtle elevation */
+    box-shadow: 0 1px 3px rgba(40, 167, 69, 0.15) !important;
+    
+    /* Slight spacing */
+    margin: 1px 0 !important;
+    border-radius: 3px !important;
+    
+    /* Ensure parent container supports absolute positioning */
+    position: relative !important;
+}
+
+/* Enhanced hover effect for navigation */
+.sapUiTableRowDisabled:hover {
+    background: linear-gradient(135deg, #d4f4d4 0%, #c8e6c9 100%) !important;
+    box-shadow: 0 2px 4px rgba(40, 167, 69, 0.2) !important;
+    cursor: pointer !important;
+}
+
+/* Slightly bold text styling for completed records */
+.sapUiTableRowDisabled * {
+    color: #2e7d32 !important; /* Dark green text */
+    font-weight: 500 !important; /* Slightly bold */
+    text-shadow: none !important;
+}
+
+/* CRITICAL FIX: Allow all links and navigation to work */
+.sapUiTableRowDisabled a,
+.sapUiTableRowDisabled .sapMLnk,
+.sapUiTableRowDisabled [data-sap-ui-colid*="CreatedPoNumber"] a,
+.sapUiTableRowDisabled [data-sap-ui-colid*="CreatedPoNumber"] .sapMLnk {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+    color: #1565c0 !important; /* Blue link color */
+    text-decoration: underline !important;
+    font-weight: 600 !important; /* Semi-bold for links */
+}
+
+/* Hover effect for PO links */
+.sapUiTableRowDisabled a:hover,
+.sapUiTableRowDisabled .sapMLnk:hover {
+    color: #0d47a1 !important;
+    text-decoration: underline !important;
+}
+
+/* Enhanced styling for GR Number column */
+.sapUiTableRowDisabled [data-sap-ui-colid*="GrNumber"] {
+    background-color: #4caf50 !important; /* Medium green background */
+    color: white !important; /* White text */
+    font-weight: 600 !important; /* Semi-bold */
+    border-radius: 4px !important;
+    padding: 4px 8px !important;
+    text-align: center !important;
+    box-shadow: 0 1px 2px rgba(40, 167, 69, 0.3) !important;
+}
+
+/* Enhanced styling for Processing Status */
+.sapUiTableRowDisabled [data-sap-ui-colid*="ProcessingStatus"] {
+    background-color: #66bb6a !important; /* Medium green background */
+    color: white !important; /* White text */
+    font-weight: 600 !important; /* Semi-bold */
+    border-radius: 6px !important;
+    padding: 4px 10px !important;
+    text-align: center !important;
+}
+
+/* Style icons in completed rows */
+.sapUiTableRowDisabled .sapUiIcon {
+    color: #2e7d32 !important;
+    font-size: 1.1em !important; /* Slightly larger */
+    font-weight: 600 !important;
+}
+
+/* SPECIFICALLY DISABLE only the checkbox for completed records */
+.sapUiTableRowDisabled .sapMCb {
+    pointer-events: none !important;
+    opacity: 0.5 !important;
+    filter: grayscale(50%) !important;
+}
+
+/* SPECIFICALLY DISABLE action buttons but allow row navigation */
+.sapUiTableRowDisabled .sapUiTableCellFirst .sapMCb {
+    pointer-events: none !important;
+    cursor: not-allowed !important;
+}
+
+/* Keep navigation arrows functional */
+.sapUiTableRowDisabled .sapUiTableRowAction {
+    pointer-events: auto !important;
+    cursor: pointer !important;
+}
+
+/* Keep the row itself clickable for navigation */
+.sapUiTableRowDisabled.sapUiTableRow {
+    cursor: pointer !important;
+}
+
+/* For responsive table items - ensure navigation works */
+.sapUiTableRowDisabled.sapMListItem {
+    background: linear-gradient(135deg, #e8f5e8 0%, #d4f4d4 100%) !important;
+    opacity: 1 !important;
+    border-left: 4px solid #28a745 !important;
+    font-weight: 500 !important; /* Slightly bold */
+    cursor: pointer !important;
+    pointer-events: auto !important;
+}
+
+/* FIXED: Disable specific action buttons but NOT navigation links */
+.sapUiTableRowDisabled .sapMBtn:not([aria-label*="Navigate"]):not([title*="Navigate"]):not(.sapMLnk) {
+    pointer-events: none !important;
+    opacity: 0.5 !important;
+    cursor: not-allowed !important;
+}
+
+/* Enhanced completion badge */
+.sapUiTableRowDisabled:after {
+    content: "✓ COMPLETED";
+    position: absolute;
+    top: 4px;
+    right: 10px;
+    background: #2e7d32;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 8px;
+    font-size: 9px;
+    font-weight: 600; /* Semi-bold */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    z-index: 5;
+    pointer-events: none;
+}
+
+/* Style the navigation arrow to show it's still functional */
+.sapUiTableRowDisabled .sapUiTableRowAction .sapUiIcon {
+    color: #1976d2 !important;
+    font-size: 1.1em !important;
+}
+
+.sapUiTableRowDisabled .sapUiTableRowAction:hover .sapUiIcon {
+    color: #0d47a1 !important;
+    transform: scale(1.05) !important;
+}
+
+/* Enhanced animation when row becomes completed */
+@keyframes completionHighlight {
+    0% {
+        background: #c8e6c9;
+        transform: scale(1.005);
+        box-shadow: 0 0 15px rgba(40, 167, 69, 0.3);
+    }
+    100% {
+        background: linear-gradient(135deg, #e8f5e8 0%, #d4f4d4 100%);
+        transform: scale(1);
+        box-shadow: 0 1px 3px rgba(40, 167, 69, 0.15);
+    }
+}
+
+.sapUiTableRowDisabled {
+    animation: completionHighlight 1.2s ease-in-out;
+}
+
+/* Additional: Ensure delete and edit buttons are clearly disabled */
+.sapUiTableRowDisabled .sapMBtn[title*="Delete"],
+.sapUiTableRowDisabled .sapMBtn[title*="Edit"],
+.sapUiTableRowDisabled .sapMBtn[aria-label*="Delete"],
+.sapUiTableRowDisabled .sapMBtn[aria-label*="Edit"] {
+    pointer-events: none !important;
+    opacity: 0.3 !important;
+    filter: grayscale(100%) !important;
+    cursor: not-allowed !important;
+}
+
+/* Show a tooltip for disabled actions */
+.sapUiTableRowDisabled .sapMBtn[title*="Delete"]:after,
+.sapUiTableRowDisabled .sapMBtn[title*="Edit"]:after {
+    content: "Action disabled - Record completed";
+    position: absolute;
+    background: #333;
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    white-space: nowrap;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+}
+
+.sapUiTableRowDisabled .sapMBtn[title*="Delete"]:hover:after,
+.sapUiTableRowDisabled .sapMBtn[title*="Edit"]:hover:after {
+    opacity: 1;
+}

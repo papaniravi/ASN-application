@@ -1,0 +1,35 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+    <Dialog id="processConfirmationDialog" 
+            title="Confirm Processing" 
+            resizable="false" 
+            draggable="false"
+            type="Message"
+            state="Warning">
+        <content>
+            <VBox class="sapUiMediumMargin">
+                <Icon src="sap-icon://warning" size="3rem" color="#FF9500" class="sapUiMediumMarginBottom"/>
+                <Text text="Are you sure you want to process this ASN record?" class="sapUiMediumMarginBottom"/>
+                <Text text="This action will:" class="sapUiSmallMarginBottom"/>
+                <VBox class="sapUiSmallMarginStart">
+                    <Text text="• Create Purchase Order (PO)" class="sapUiSmallMarginBottom"/>
+                    <Text text="• Generate Goods Receipt (GR) document" class="sapUiSmallMarginBottom"/>
+                    <Text text="• Update processing status" class="sapUiSmallMarginBottom"/>
+                </VBox>
+                <MessageStrip 
+                    text="This action cannot be undone. Please ensure all data is correct before proceeding." 
+                    type="Warning" 
+                    class="sapUiMediumMarginTop"/>
+            </VBox>
+        </content>
+        <buttons>
+            <Button text="Proceed" 
+                    press="onConfirmProcess" 
+                    type="Emphasized" 
+                    icon="sap-icon://process"/>
+            <Button text="Cancel" 
+                    press="onCancelProcess" 
+                    type="Default" 
+                    icon="sap-icon://cancel"/>
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>
