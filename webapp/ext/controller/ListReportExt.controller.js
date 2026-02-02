@@ -678,6 +678,12 @@ sap.ui.define([
             return upperCase ? stringValue.toUpperCase() : stringValue;
         },
 
+        /**
+         * Formats various date inputs (Excel serial numbers, strings, Date objects)
+         * into a valid JavaScript Date object for OData consumption.
+         * @param {any} dateValue The raw date value from Excel or other sources
+         * @returns {Date|null} A normalized Date object or null if invalid
+         */
         formatDateForOData: function(dateValue) {
             if (!dateValue) return null;
             
